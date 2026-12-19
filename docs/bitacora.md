@@ -12,3 +12,5 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - El revisor pidió arreglos en el tester: ahora enciende netlify dev en segundo plano, guarda el número de tarea y lo apaga solo con ese número (herramienta TaskStop). Si no puede identificarlo con seguridad, no apaga nada y avisa. Agregué la lista de comandos permitidos en Bash.
 - Revisé el tester completo. Quedaba una mención repetida de netstat y taskkill en el Paso 4 y la quité.
 - Segunda revisión del revisor: "Listo para merge". Corregí 3 detalles de texto que señaló (cp prohibido en todos lados, TaskStop en prompts.md y esta bitácora).
+- Uní la rama feature/subagente-tester a main (PR #2). El subagente tester ya está en main.
+- Creé el subagente profe (.claude/agents/profe.md) en la rama feature/subagente-profe. Explica una parte del código como si la persona tuviera 14 años, con un ejemplo de la vida real. Solo tiene herramientas para leer (Read, Grep, Glob), así que no puede modificar archivos.
