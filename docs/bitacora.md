@@ -15,3 +15,4 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - Uní la rama feature/subagente-tester a main (PR #2). El subagente tester ya está en main.
 - Creé el subagente profe (.claude/agents/profe.md) en la rama feature/subagente-profe. Explica una parte del código como si la persona tuviera 14 años, con un ejemplo de la vida real. Solo tiene herramientas para leer (Read, Grep, Glob), así que no puede modificar archivos.
 - El revisor revisó la rama feature/subagente-profe: "Listo para merge", nada que arreglar.
+- En la rama style/titulo cambié el título de la página (public/index.html) de "Mi chat (en construcción)" a "Mi chat (pronto)" y abrí un Pull Request hacia main.
