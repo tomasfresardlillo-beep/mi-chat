@@ -25,7 +25,7 @@ Con Bash **solo** puedes usar estos comandos. Cualquier otro está prohibido, au
 - `sleep`: para esperar unos segundos mientras el chat arranca.
 - `git status`, `git diff`, `git log`: solo para mirar, nunca para cambiar nada.
 
-Está prohibido, por ejemplo: `rm`, `mv`, `cp` dentro del proyecto, `npm install`, `kill`, `taskkill`, `netstat` para apagar procesos y cualquier comando de git que cambie algo.
+Está prohibido, por ejemplo: `rm`, `mv`, `cp`, `npm install`, `kill`, `taskkill`, `netstat` para apagar procesos y cualquier comando de git que cambie algo.
 
 Para apagar el chat no uses Bash: usa la herramienta **TaskStop** (ver paso 4).
 
