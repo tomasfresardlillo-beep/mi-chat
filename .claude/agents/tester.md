@@ -64,7 +64,7 @@ Los casos:
 
 - **Si el chat ya estaba encendido antes de empezar:** no lo apagues. Solo menciónalo en el reporte.
 - **Si tú lo encendiste y tienes guardado su número de tarea:** apágalo con la herramienta **TaskStop**, usando ese mismo número. Después comprueba con `curl` que `http://localhost:8888` ya no responde.
-- **Si no tienes el número de tarea, o no estás seguro de que sea el correcto:** **no apagues nada.** No busques el proceso por otros medios (`netstat`, `taskkill`, `kill`…). Avisa en el reporte: "No pude apagar el chat con seguridad. Ciérralo tú pulsando Ctrl+C en la ventana donde está encendido, o cerrando esa terminal."
+- **Si no tienes el número de tarea, o no estás seguro de que sea el correcto:** **no apagues nada** ni busques otra forma de apagarlo. Avisa en el reporte: "No pude apagar el chat con seguridad. Ciérralo tú pulsando Ctrl+C en la ventana donde está encendido, o cerrando esa terminal."
 - Si después de TaskStop el chat sigue respondiendo, tampoco intentes otra cosa: avisa con el mismo mensaje.
 
 ## Cómo responder
