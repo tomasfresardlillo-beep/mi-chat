@@ -16,3 +16,4 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - Creé el subagente profe (.claude/agents/profe.md) en la rama feature/subagente-profe. Explica una parte del código como si la persona tuviera 14 años, con un ejemplo de la vida real. Solo tiene herramientas para leer (Read, Grep, Glob), así que no puede modificar archivos.
 - El revisor revisó la rama feature/subagente-profe: "Listo para merge", nada que arreglar.
 - En la rama style/titulo cambié el título de la página (public/index.html) de "Mi chat (en construcción)" a "Mi chat (pronto)" y abrí un Pull Request hacia main.
+- El revisor revisó la rama style/titulo: "Listo para merge". Señaló 2 detalles menores: CLAUDE.md todavía dice "Mi chat (en construcción)", y la regla 2 no menciona ramas style/.
