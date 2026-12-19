@@ -25,4 +25,4 @@ Resultado: el tester enciende netlify dev en segundo plano, guarda el número de
 ## 2026-12-19 — Limpieza de instrucciones repetidas del tester
 > Muéstrame el archivo .claude/agents/tester.md completo. Revisa si quedó alguna instrucción vieja o repetida: en el Paso 1 debe haber una sola lista de pasos, y en el Paso 4 no debe aparecer taskkill ni netstat para apagar. Si encuentras algo viejo, bórralo.
 
-Resultado: no quedaban instrucciones viejas. Se quitó del Paso 4 una mención repetida de netstat y taskkill.
+Resultado: quedaba una mención repetida de netstat y taskkill en el Paso 4 y se quitó; el resto estaba bien.
