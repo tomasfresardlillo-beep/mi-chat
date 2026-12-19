@@ -26,3 +26,8 @@ Resultado: el tester enciende netlify dev en segundo plano, guarda el número de
 > Muéstrame el archivo .claude/agents/tester.md completo. Revisa si quedó alguna instrucción vieja o repetida: en el Paso 1 debe haber una sola lista de pasos, y en el Paso 4 no debe aparecer taskkill ni netstat para apagar. Si encuentras algo viejo, bórralo.
 
 Resultado: quedaba una mención repetida de netstat y taskkill en el Paso 4 y se quitó; el resto estaba bien.
+
+## 2026-12-19 — Subagente profe
+> Crea la rama feature/subagente-profe desde main. Luego crea el subagente de proyecto profe en .claude/agents/profe.md, en español simple y pensado para un principiante. Su tarea es explicar una parte del código como si la persona tuviera 14 años, usando un ejemplo de la vida real. No debe modificar archivos. Muéstrame el archivo y explícame su configuración. Haz los commits en español con prefijos feat: o docs:, y anota en docs/bitacora.md que se unió el subagente tester (PR #2) a main.
+
+Resultado: subagente creado con herramientas Read, Grep y Glob (sin Bash, Edit ni Write: solo lee y explica).
