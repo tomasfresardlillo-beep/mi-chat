@@ -1,0 +1,9 @@
+{
+  "name": "mi-chat",
+  "version": "0.1.0",
+  "description": "Chat web publicado en Netlify",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev"
+  }
+}
