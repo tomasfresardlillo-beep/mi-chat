@@ -8,3 +8,4 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - Agregué reglas de trabajo a CLAUDE.md: ramas feature/ y fix/, commits pequeños en español, no subir .env, revisión con subagente antes de merge.
 - Activé Git (rama main), hice el primer commit y subí el proyecto a GitHub como repo público mi-chat.
 - Creé el subagente revisor (.claude/agents/revisor.md) en la rama feature/subagente-revisor.
+- Creé el subagente tester (.claude/agents/tester.md) en la rama feature/subagente-tester. Abre el chat con netlify dev y prueba mensajes vacíos, muy largos, con emojis y con HTML. Todavía no hay caja de mensajes, así que por ahora reportará "no se pudo probar".
