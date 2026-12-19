@@ -10,3 +10,4 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - Creé el subagente revisor (.claude/agents/revisor.md) en la rama feature/subagente-revisor.
 - Creé el subagente tester (.claude/agents/tester.md) en la rama feature/subagente-tester. Abre el chat con netlify dev y prueba mensajes vacíos, muy largos, con emojis y con HTML. Todavía no hay caja de mensajes, así que por ahora reportará "no se pudo probar".
 - El revisor pidió arreglos en el tester: ahora enciende netlify dev en segundo plano, guarda el número de tarea y lo apaga solo con ese número (herramienta TaskStop). Si no puede identificarlo con seguridad, no apaga nada y avisa. Agregué la lista de comandos permitidos en Bash.
+- Revisé el tester completo: no quedaban instrucciones viejas. Quité del Paso 4 la mención repetida de netstat/taskkill (la prohibición ya está en "Comandos permitidos en Bash").
