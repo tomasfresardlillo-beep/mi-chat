@@ -24,3 +24,7 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - El revisor revisó feature/chat-local: "Arreglar antes del merge". Falla grave: con dos pestañas abiertas se pierden mensajes, porque cada pestaña guarda su copia encima de la otra. Cosas menores: puede salir "Invalid Date" si la hora guardada está mal, el título todavía dice "(pronto)", y el commit 856ab7d no menciona todos los archivos que cambió.
 - Arreglé lo que pidió el revisor (commit "fix: evita pérdida de mensajes entre pestañas"). Antes de guardar, el chat vuelve a leer localStorage y agrega el mensaje nuevo. Las pestañas escuchan el evento "storage" para actualizarse solas. Si la hora guardada no es válida, la burbuja no muestra la hora, así que ya no sale "Invalid Date". El título ahora dice "Mi chat". Lo probé con una simulación de dos pestañas: se guardan los mensajes de ambas.
 - Segunda revisión del revisor en feature/chat-local: "Listo para merge". Ideas opcionales para después: que el lector de pantalla no vuelva a leer toda la lista, que no salte al final si estoy leyendo mensajes viejos, y cortar a 30 caracteres los nombres guardados.
+
+## 2026-12-20
+- Creé el issue #7 "Chat compartido": que varias personas puedan ver y enviar mensajes en el mismo chat desde distintos dispositivos.
+- Creé la rama feature/chat-compartido desde main.
