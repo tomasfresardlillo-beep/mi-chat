@@ -67,26 +67,38 @@ botonCambiarNombre.addEventListener("click", mostrarPantallaNombre);
 
 // ----- Mensajes -----
 
-// Lee los mensajes guardados. Si están rotos o no son válidos, empieza vacío.
-function cargarMensajes() {
+// Convierte el texto guardado en una lista de mensajes.
+// Si está roto o no es válido, devuelve una lista vacía.
+function convertirMensajes(textoGuardado) {
   try {
-    const datos = JSON.parse(leerGuardado(CLAVE_MENSAJES) || "[]");
+    const datos = JSON.parse(textoGuardado || "[]");
     if (!Array.isArray(datos)) return [];
-    return datos.filter(
-      (m) =>
-        m &&
-        typeof m.texto === "string" &&
-        typeof m.nombre === "string" &&
-        typeof m.hora === "number"
-    );
+    return datos
+      .filter(
+        (m) => m && typeof m.texto === "string" && typeof m.nombre === "string"
+      )
+      .map((m) => ({
+        texto: m.texto.slice(0, LARGO_MAXIMO),
+        nombre: m.nombre,
+        hora: m.hora, // si no es válida, la burbuja no la muestra
+      }));
   } catch {
     return [];
   }
 }
 
-// Convierte la hora guardada (un número) en texto como "14:05"
+// Lee los mensajes guardados en localStorage
+function cargarMensajes() {
+  return convertirMensajes(leerGuardado(CLAVE_MENSAJES));
+}
+
+// Convierte la hora guardada (un número) en texto como "14:05".
+// Si la hora no es válida, devuelve "" (texto vacío) para no mostrar "Invalid Date".
 function formatearHora(hora) {
-  return new Date(hora).toLocaleTimeString([], {
+  if (!Number.isFinite(hora)) return "";
+  const fecha = new Date(hora);
+  if (Number.isNaN(fecha.getTime())) return "";
+  return fecha.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
   });
@@ -109,11 +121,17 @@ function crearBurbuja(mensaje) {
   texto.className = "mensaje-texto";
   texto.textContent = mensaje.texto;
 
-  const hora = document.createElement("div");
-  hora.className = "mensaje-hora";
-  hora.textContent = formatearHora(mensaje.hora);
+  burbuja.append(nombre, texto);
 
-  burbuja.append(nombre, texto, hora);
+  // La hora solo se muestra si es válida
+  const textoHora = formatearHora(mensaje.hora);
+  if (textoHora) {
+    const hora = document.createElement("div");
+    hora.className = "mensaje-hora";
+    hora.textContent = textoHora;
+    burbuja.append(hora);
+  }
+
   return burbuja;
 }
 
@@ -130,16 +148,22 @@ function enviarMensaje() {
   const texto = entradaMensaje.value.trim();
   if (texto === "" || !nombreActual) return; // no se envían mensajes vacíos
 
-  const mensaje = {
+  // Antes de agregar el mensaje, lee otra vez lo guardado.
+  // Así no borramos lo que otra pestaña haya escrito mientras tanto.
+  // (Si no se puede leer localStorage, seguimos con la lista que ya tenemos.)
+  const guardado = leerGuardado(CLAVE_MENSAJES);
+  if (guardado !== null) {
+    mensajes = convertirMensajes(guardado);
+  }
+
+  mensajes.push({
     texto: texto.slice(0, LARGO_MAXIMO),
     nombre: nombreActual,
     hora: Date.now(),
-  };
-  mensajes.push(mensaje);
+  });
   guardar(CLAVE_MENSAJES, JSON.stringify(mensajes));
 
-  listaMensajes.append(crearBurbuja(mensaje));
-  bajarAlFinal();
+  dibujarMensajes(); // dibuja todo: los nuestros y los de otras pestañas
   entradaMensaje.value = "";
   entradaMensaje.focus();
 }
@@ -154,6 +178,16 @@ entradaMensaje.addEventListener("keydown", (evento) => {
   if (evento.key === "Enter" && !evento.shiftKey && !evento.isComposing) {
     evento.preventDefault();
     enviarMensaje();
+  }
+});
+
+// Cuando otra pestaña cambia los mensajes, el navegador avisa con el
+// evento "storage". Entonces leemos la lista nueva y redibujamos.
+window.addEventListener("storage", (evento) => {
+  // evento.key es null cuando se borra todo localStorage
+  if (evento.key === CLAVE_MENSAJES || evento.key === null) {
+    mensajes = cargarMensajes();
+    dibujarMensajes();
   }
 });
 
