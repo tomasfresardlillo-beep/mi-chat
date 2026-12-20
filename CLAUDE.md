@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A web chat ("Mi chat") deployed on Netlify. Current version is a browser-only chat (no server yet): it asks for the user's name, shows messages as bubbles with name and time, and saves the name and messages in `localStorage` (keys `mi-chat-nombre` and `mi-chat-mensajes`). User text must always be rendered with `textContent`, never `innerHTML`.
+A web chat ("Mi chat") deployed on Netlify. It is a shared chat: it asks for the user's name (saved in `localStorage` under `mi-chat-nombre`), shows messages as bubbles with name and time, sends new messages with POST to `/.netlify/functions/messages`, and asks the server for the latest messages every 3 seconds. Messages are stored in Netlify Blobs, not in the browser. Limits, checked on the server: name 1–20 characters, message 1–300 characters, counted with `Array.from(texto).length` so an emoji counts as 1. User text must always be rendered with `textContent`, never `innerHTML`.
 
 ## Rules (from the owner — always follow)
 
@@ -18,17 +18,17 @@ A web chat ("Mi chat") deployed on Netlify. Current version is a browser-only ch
 ## Commands
 
 - `npm run dev` — runs `netlify dev` (static site + serverless functions locally). Requires the Netlify CLI: `npm install -g netlify-cli`.
-- There is no build step, linter, or test suite yet. There are no npm dependencies.
+- `npm install` — installs the only dependency, `@netlify/blobs`.
+- There is no build step, linter, or test suite yet.
 
 ## Architecture
 
 Configured in `netlify.toml`:
 
 - `public/` — static frontend served as-is (plain HTML/CSS/JS, no framework or bundler). `index.html` loads `style.css` and `app.js`.
-- `netlify/functions/` — Netlify serverless functions (empty for now). Anything that needs a secret, such as an AI/LLM API key, must go here and be called from `app.js` via `/.netlify/functions/<name>`. Never put it in `public/`, because everything there is visible to visitors.
+- `netlify/functions/` — Netlify serverless functions. `messages.js` handles GET (latest 50 messages) and POST (validates and saves one message, one blob per message so simultaneous sends don't overwrite each other). `package.json` has `"type": "module"` so functions use `import`/`export`. Anything that needs a secret, such as an AI/LLM API key, must go here and be called from `app.js` via `/.netlify/functions/<name>`. Never put it in `public/`, because everything there is visible to visitors.
 - Secrets live in `.env` locally (gitignored) and in Netlify environment variables in production.
 
-`.gitkeep` files keep the empty `netlify/functions/` and `.claude/agents/` folders in git. Delete them once those folders hold real files.
 
 ## Project logs
 

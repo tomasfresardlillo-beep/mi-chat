@@ -28,3 +28,10 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 ## 2026-12-20
 - Creé el issue #7 "Chat compartido": que varias personas puedan ver y enviar mensajes en el mismo chat desde distintos dispositivos.
 - Creé la rama feature/chat-compartido desde main.
+- Hice un plan para el chat compartido y lo aprobé.
+- Instalé @netlify/blobs (un "cajón" de datos de Netlify) y creé la función del servidor netlify/functions/messages.js. Con GET devuelve los últimos 50 mensajes y con POST guarda uno nuevo. Cada mensaje va en su propia cajita, así dos mensajes enviados al mismo tiempo no se pisan. El servidor revisa que el nombre tenga de 1 a 20 caracteres y el mensaje de 1 a 300, y les pone la hora. Los caracteres se cuentan con Array.from, así un emoji cuenta como 1.
+- Probé la función con curl y Node: rechaza nombre de 21, mensaje vacío, mensaje de 301, campos que faltan, JSON roto y DELETE. Acepta 300 emojis y rechaza 301. Envié 55 mensajes a la vez y no se perdió ninguno.
+- Cambié app.js: envía con POST, pide mensajes nuevos cada 3 segundos (no pregunta si la pestaña está escondida) y solo redibuja si llegó algo nuevo. Los mensajes ya no se guardan en localStorage, solo el nombre. Si el envío falla, muestra un aviso y no borra lo escrito. Agregué un contador "0/300".
+- Probé la página en Edge sin ventana: muestra los 50 mensajes del servidor, y un mensaje con <img onerror> y <script> se ve como texto y no se ejecuta.
+- Actualicé CLAUDE.md porque decía "sin servidor" y "sin dependencias npm".
+- Todavía no se probó enviar desde dos navegadores reales a la vez ni en el Netlify publicado.
