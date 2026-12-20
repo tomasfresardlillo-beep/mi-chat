@@ -12,8 +12,8 @@
     <form id="form-nombre" class="caja-nombre">
       <h1>Mi chat</h1>
       <label for="entrada-nombre">¿Cómo te llamas?</label>
-      <input id="entrada-nombre" type="text" maxlength="30" autocomplete="name" required>
-      <p id="error-nombre" class="error" hidden>Escribe un nombre para entrar.</p>
+      <input id="entrada-nombre" type="text" autocomplete="name" required>
+      <p id="error-nombre" class="error" hidden>Escribe un nombre de 1 a 20 caracteres.</p>
       <button type="submit">Entrar</button>
     </form>
   </div>
@@ -27,9 +27,12 @@
 
     <ul id="lista-mensajes" class="lista-mensajes" aria-live="polite"></ul>
 
+    <p id="aviso" class="error aviso" role="alert" hidden></p>
+
     <form id="form-mensaje" class="barra-envio">
-      <textarea id="entrada-mensaje" rows="1" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje"></textarea>
-      <button type="submit">Enviar</button>
+      <textarea id="entrada-mensaje" rows="1" placeholder="Escribe un mensaje…" aria-label="Mensaje" aria-describedby="contador"></textarea>
+      <span id="contador" class="contador">0/300</span>
+      <button id="boton-enviar" type="submit">Enviar</button>
     </form>
   </div>
 

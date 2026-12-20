@@ -170,3 +170,27 @@ button:hover {
   border-radius: 8px;
   max-height: 120px;
 }
+
+/* Contador de caracteres, por ejemplo "12/300" */
+.contador {
+  align-self: center;
+  font-size: 0.8rem;
+  color: #666;
+  min-width: 4.5em;
+  text-align: right;
+}
+
+.contador.pasado {
+  color: #c62828; /* en rojo si te pasas de 300 */
+  font-weight: bold;
+}
+
+/* Aviso de error (no se pudo enviar, sin conexión...) */
+.aviso {
+  padding: 8px 12px 0;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
