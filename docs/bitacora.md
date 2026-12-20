@@ -17,3 +17,6 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - El revisor revisó la rama feature/subagente-profe: "Listo para merge", nada que arreglar.
 - En la rama style/titulo cambié el título de la página (public/index.html) de "Mi chat (en construcción)" a "Mi chat (pronto)" y abrí un Pull Request hacia main.
 - El revisor revisó la rama style/titulo: "Listo para merge". Señaló 2 detalles menores: CLAUDE.md todavía dice "Mi chat (en construcción)", y la regla 2 no menciona ramas style/.
+- Se unió la rama style/titulo a main (PR #4). Creé el issue #5 "Chat local" y la rama feature/chat-local.
+- Hice la primera versión del chat solo en el navegador (sin servidor). Pide el nombre y lo recuerda. Muestra burbujas con nombre y hora: las mías a la derecha y en azul. Se envía con el botón o con Enter (Shift+Enter hace salto de línea). No deja enviar mensajes vacíos y acepta hasta 1000 caracteres. Guarda todo en localStorage y se adapta al celular. El texto se muestra con textContent para que el código HTML no se ejecute.
+- Actualicé la descripción del proyecto en CLAUDE.md porque todavía decía "en construcción".

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A web chat ("Mi chat") deployed on Netlify. Currently an early scaffold: `public/index.html` only shows "Mi chat (en construcción)".
+A web chat ("Mi chat") deployed on Netlify. Current version is a browser-only chat (no server yet): it asks for the user's name, shows messages as bubbles with name and time, and saves the name and messages in `localStorage` (keys `mi-chat-nombre` and `mi-chat-mensajes`). User text must always be rendered with `textContent`, never `innerHTML`.
 
 ## Rules (from the owner — always follow)
 

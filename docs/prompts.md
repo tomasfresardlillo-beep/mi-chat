@@ -31,3 +31,8 @@ Resultado: quedaba una mención repetida de netstat y taskkill en el Paso 4 y se
 > Crea la rama feature/subagente-profe desde main. Luego crea el subagente de proyecto profe en .claude/agents/profe.md, en español simple y pensado para un principiante. Su tarea es explicar una parte del código como si la persona tuviera 14 años, usando un ejemplo de la vida real. No debe modificar archivos. Muéstrame el archivo y explícame su configuración. Haz los commits en español con prefijos feat: o docs:, y anota en docs/bitacora.md que se unió el subagente tester (PR #2) a main.
 
 Resultado: subagente creado con herramientas Read, Grep y Glob (sin Bash, Edit ni Write: solo lee y explica).
+
+## 2026-12-19 — Chat local (issue #5)
+> Plan: Quiero la primera versión del chat, solo en el navegador, sin servidor. Al entrar pide el nombre y lo recuerda. Muestra los mensajes en burbujas con nombre y hora; los míos a la derecha y de otro color. Cuadro de texto abajo, se envía con el botón o con Enter, y no permite mensajes vacíos. Guarda los mensajes en localStorage para que no se borren al recargar. Debe verse bien en celular. Primero el plan, espera mi OK.
+
+Resultado: primero se hizo un plan y se aprobó. Luego se hizo el chat en la rama feature/chat-local: nombre recordado, burbujas (las mías a la derecha y en azul), Enter para enviar, sin mensajes vacíos, límite de 1000 caracteres, mensajes guardados en localStorage y diseño para celular.
