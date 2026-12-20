@@ -20,3 +20,4 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - Se unió la rama style/titulo a main (PR #4). Creé el issue #5 "Chat local" y la rama feature/chat-local.
 - Hice la primera versión del chat solo en el navegador (sin servidor). Pide el nombre y lo recuerda. Muestra burbujas con nombre y hora: las mías a la derecha y en azul. Se envía con el botón o con Enter (Shift+Enter hace salto de línea). No deja enviar mensajes vacíos y acepta hasta 1000 caracteres. Guarda todo en localStorage y se adapta al celular. El texto se muestra con textContent para que el código HTML no se ejecute.
 - Actualicé la descripción del proyecto en CLAUDE.md porque todavía decía "en construcción".
+- El tester probó el chat local. La página carga bien y pasan las 4 pruebas (vacío, muy largo, emojis y HTML), pero las comprobó leyendo el código porque no hay servidor. Ideas para después: un contador "980/1000" y que la caja de texto crezca al escribir.
