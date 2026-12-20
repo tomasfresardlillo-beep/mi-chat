@@ -35,3 +35,6 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - Probé la página en Edge sin ventana: muestra los 50 mensajes del servidor, y un mensaje con <img onerror> y <script> se ve como texto y no se ejecuta.
 - Actualicé CLAUDE.md porque decía "sin servidor" y "sin dependencias npm".
 - Todavía no se probó enviar desde dos navegadores reales a la vez ni en el Netlify publicado.
+- Borré del almacén local (.netlify/blobs-serve) los 61 mensajes de mis pruebas. Dejé los 3 escritos a mano (Tomas y fran).
+- El tester probó feature/chat-compartido contra la función real: pasan las pruebas de mensajes vacíos, muy largos (300/301 letras y emojis, 10 000 letras), emojis, HTML, nombres de 20/21, JSON roto y métodos no permitidos. No falla nada. Dejó 7 mensajes de prueba con nombre "Tester...".
+- El revisor revisó feature/chat-compartido: "Listo para merge". En app.js no hay funciones, listeners ni variables repetidas o sin usar, y no quedó código viejo de localStorage. Mejoras para después: borrar mensajes viejos (list() lee todos cada 3 segundos), límite de envíos por persona, que mostrarAviso reciba el tipo (hoy se repite el par de líneas 3 veces), cabecera Allow en el error 405, y un emoji con tono de piel cuenta como 2.
