@@ -24,3 +24,17 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - El revisor revisó feature/chat-local: "Arreglar antes del merge". Falla grave: con dos pestañas abiertas se pierden mensajes, porque cada pestaña guarda su copia encima de la otra. Cosas menores: puede salir "Invalid Date" si la hora guardada está mal, el título todavía dice "(pronto)", y el commit 856ab7d no menciona todos los archivos que cambió.
 - Arreglé lo que pidió el revisor (commit "fix: evita pérdida de mensajes entre pestañas"). Antes de guardar, el chat vuelve a leer localStorage y agrega el mensaje nuevo. Las pestañas escuchan el evento "storage" para actualizarse solas. Si la hora guardada no es válida, la burbuja no muestra la hora, así que ya no sale "Invalid Date". El título ahora dice "Mi chat". Lo probé con una simulación de dos pestañas: se guardan los mensajes de ambas.
 - Segunda revisión del revisor en feature/chat-local: "Listo para merge". Ideas opcionales para después: que el lector de pantalla no vuelva a leer toda la lista, que no salte al final si estoy leyendo mensajes viejos, y cortar a 30 caracteres los nombres guardados.
+
+## 2026-12-20
+- Creé el issue #7 "Chat compartido": que varias personas puedan ver y enviar mensajes en el mismo chat desde distintos dispositivos.
+- Creé la rama feature/chat-compartido desde main.
+- Hice un plan para el chat compartido y lo aprobé.
+- Instalé @netlify/blobs (un "cajón" de datos de Netlify) y creé la función del servidor netlify/functions/messages.js. Con GET devuelve los últimos 50 mensajes y con POST guarda uno nuevo. Cada mensaje va en su propia cajita, así dos mensajes enviados al mismo tiempo no se pisan. El servidor revisa que el nombre tenga de 1 a 20 caracteres y el mensaje de 1 a 300, y les pone la hora. Los caracteres se cuentan con Array.from, así un emoji cuenta como 1.
+- Probé la función con curl y Node: rechaza nombre de 21, mensaje vacío, mensaje de 301, campos que faltan, JSON roto y DELETE. Acepta 300 emojis y rechaza 301. Envié 55 mensajes a la vez y no se perdió ninguno.
+- Cambié app.js: envía con POST, pide mensajes nuevos cada 3 segundos (no pregunta si la pestaña está escondida) y solo redibuja si llegó algo nuevo. Los mensajes ya no se guardan en localStorage, solo el nombre. Si el envío falla, muestra un aviso y no borra lo escrito. Agregué un contador "0/300".
+- Probé la página en Edge sin ventana: muestra los 50 mensajes del servidor, y un mensaje con <img onerror> y <script> se ve como texto y no se ejecuta.
+- Actualicé CLAUDE.md porque decía "sin servidor" y "sin dependencias npm".
+- Todavía no se probó enviar desde dos navegadores reales a la vez ni en el Netlify publicado.
+- Borré del almacén local (.netlify/blobs-serve) los 61 mensajes de mis pruebas. Dejé los 3 escritos a mano (Tomas y fran).
+- El tester probó feature/chat-compartido contra la función real: pasan las pruebas de mensajes vacíos, muy largos (300/301 letras y emojis, 10 000 letras), emojis, HTML, nombres de 20/21, JSON roto y métodos no permitidos. No falla nada. Dejó 7 mensajes de prueba con nombre "Tester...".
+- El revisor revisó feature/chat-compartido: "Listo para merge". En app.js no hay funciones, listeners ni variables repetidas o sin usar, y no quedó código viejo de localStorage. Mejoras para después: borrar mensajes viejos (list() lee todos cada 3 segundos), límite de envíos por persona, que mostrarAviso reciba el tipo (hoy se repite el par de líneas 3 veces), cabecera Allow en el error 405, y un emoji con tono de piel cuenta como 2.

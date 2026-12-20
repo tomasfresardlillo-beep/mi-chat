@@ -36,3 +36,10 @@ Resultado: subagente creado con herramientas Read, Grep y Glob (sin Bash, Edit n
 > Plan: Quiero la primera versión del chat, solo en el navegador, sin servidor. Al entrar pide el nombre y lo recuerda. Muestra los mensajes en burbujas con nombre y hora; los míos a la derecha y de otro color. Cuadro de texto abajo, se envía con el botón o con Enter, y no permite mensajes vacíos. Guarda los mensajes en localStorage para que no se borren al recargar. Debe verse bien en celular. Primero el plan, espera mi OK.
 
 Resultado: primero se hizo un plan y se aprobó. Luego se hizo el chat en la rama feature/chat-local: nombre recordado, burbujas (las mías a la derecha y en azul), Enter para enviar, sin mensajes vacíos, límite de 1000 caracteres, mensajes guardados en localStorage y diseño para celular.
+
+## 2026-12-20 — Chat compartido (issue #7)
+> Plan: Quiero que el chat sea compartido. Crea una Netlify Function en netlify/functions/messages.js que con GET devuelva los últimos 50 mensajes y con POST guarde uno nuevo, usando Netlify Blobs (@netlify/blobs). Valida en el servidor: nombre de máximo 20 caracteres, mensaje de 1 a 300 caracteres. Cambia app.js para enviar con POST y pedir mensajes nuevos cada 3 segundos. Muestra los mensajes como texto, nunca como HTML, para que nadie pueda inyectar código. Explícame el plan con un dibujo simple de cómo viaja un mensaje. Primero el plan, espera mi OK.
+
+> OK, apruébalo. Ajusta el conteo de caracteres para que cada emoji cuente como 1, usando Array.from(texto).length en el servidor.
+
+Resultado: primero se hizo un plan con un dibujo y se aprobó. En la rama feature/chat-compartido se creó la función messages.js con Netlify Blobs (un mensaje por cajita, validación en el servidor, la hora la pone el servidor) y se conectó app.js con POST y consultas cada 3 segundos. El conteo con Array.from se usa en el servidor y también en el navegador, y se agregó un contador "0/300".
