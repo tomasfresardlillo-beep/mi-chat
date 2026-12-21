@@ -48,3 +48,4 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - En la rama docs/readme reescribí el README en español simple: qué es el chat, el link de Netlify (https://mi-chat-kueu.netlify.app), cómo usarlo y cómo probarlo en el computador con npm install y npm run dev. Abrí el PR #9.
 - Cambié el título de la sección a "Probar en tu computador". Un segundo pedido para arreglar el formato no necesitó cambios, porque el archivo ya estaba bien.
 - El revisor revisó docs/readme: "Listo para merge". Todo lo que dice el README coincide con el código.
+- En la rama fix/boton-enviar agregué 60px de espacio abajo de la barra de envío (padding-bottom en .barra-envio, public/style.css). En celulares la etiqueta "Powered by Netlify" tapaba el botón Enviar. Abrí un Pull Request hacia main. Todavía falta probarlo en un celular real.

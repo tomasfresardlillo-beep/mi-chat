@@ -157,6 +157,7 @@ button:hover {
   display: flex;
   gap: 8px;
   padding: 12px;
+  padding-bottom: 60px; /* deja espacio para la etiqueta "Powered by Netlify" en celulares */
   border-top: 1px solid #ddd;
 }
 
