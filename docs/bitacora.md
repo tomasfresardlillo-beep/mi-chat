@@ -50,3 +50,4 @@ Registro de lo que hago cada día: qué cambié, qué funcionó y qué no.
 - El revisor revisó docs/readme: "Listo para merge". Todo lo que dice el README coincide con el código.
 - En la rama fix/boton-enviar agregué 60px de espacio abajo de la barra de envío (padding-bottom en .barra-envio, public/style.css). En celulares la etiqueta "Powered by Netlify" tapaba el botón Enviar. Abrí un Pull Request hacia main. Todavía falta probarlo en un celular real.
 - El revisor revisó fix/boton-enviar: "Listo para merge". Mejora opcional: los 60px también se ven en el computador como una franja blanca de más. Se podría aplicar solo en pantallas chicas con @media (max-width: 700px).
+- El PR #10 se unió a main antes de que la nota de la revisión llegara, así que esa nota quedó solo en la rama fix/boton-enviar. La traje a main con la rama docs/bitacora-revision (PR #11). El revisor revisó docs/bitacora-revision: "Listo para merge".
