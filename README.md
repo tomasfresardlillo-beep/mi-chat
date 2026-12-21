@@ -20,7 +20,7 @@ Para cambiar tu nombre, usa el botón **Cambiar nombre**.
 - El servidor revisa cada mensaje antes de guardarlo y le pone la hora.
 - Los mensajes siempre se muestran como texto, nunca como código, para que nadie pueda meter código peligroso.
 
-## Probarlo en tu computador
+## Probar en tu computador
 
 Necesitas tener instalado [Node.js](https://nodejs.org).
 
